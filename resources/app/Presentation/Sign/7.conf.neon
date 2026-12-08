@@ -1,0 +1,23 @@
+# Sign-in through Keycloak. 7.conf.neon: the configs are loaded by the number of the name, so the route of the
+# sign-in is added before those of Backend (8) and Front (9), whose <presenter>/<action> would catch /sign/in.
+extensions:
+	keycloak: Drago\Keycloak\DI\KeycloakExtension
+
+
+# authServerUrl, realm, clientId (and clientSecret of a confidential client) belong to this environment:
+# local/keycloak.neon, outside git. The redirect URI is the sign-in page; a path is completed with the host
+# of the request. Valid redirect URIs of the client in Keycloak must allow it and the home page (sign-out).
+keycloak:
+	redirectUri: /sign/in
+
+
+security:
+	authentication:
+		expiration: 14 days
+
+
+services:
+	router: {setup: {add(@router.sign)}}
+	router.sign: {factory: App\Presentation\Sign\SignRouter::create, autowired: no}
+
+	- App\Model\User\KeycloakAuthenticator

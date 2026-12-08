@@ -1,0 +1,57 @@
+{
+	"name": "drago-ex/project-keycloak",
+	"description": "Sign-in through Keycloak for the Drago project, with the roles of the permission administration.",
+	"type": "drago-tools-resource",
+	"license": "MIT",
+	"require": {
+		"php": ">=8.3 <9",
+		"drago-ex/database": "^5.0",
+		"drago-ex/keycloak": "^3.0",
+		"drago-ex/migration": "^1.0",
+		"drago-ex/permission": "^3.0",
+		"drago-ex/project-backend": "^1.0",
+		"drago-ex/project-front": "^3.0",
+		"drago-ex/project-permission": "^4.0",
+		"nette/application": "^3.2",
+		"nette/security": "^3.2"
+	},
+	"require-dev": {
+		"nette/tester": "^2.5",
+		"phpstan/phpstan-nette": "^2.0",
+		"drago-ex/project-tools": "^1.0"
+	},
+	"conflict": {
+		"drago-ex/project-auth": "*"
+	},
+	"bin": [
+		"bin/keycloak-admin"
+	],
+	"extra": {
+		"drago-tools": {
+			"install": {
+				"copy": {
+					"resources/app": "app",
+					"resources/local": "local"
+				},
+				"replace-once": true,
+				"replace-priority": 100,
+				"replace": {
+					"resources/backend/acl.neon": "app/Presentation/Backend/Admin/acl.neon"
+				}
+			},
+			"migration-priority": 10
+		}
+	},
+	"scripts": {
+		"phpstan": "phpstan analyse",
+		"tester": "tester tests -s -C",
+		"post-install-cmd": [
+			"drago-install --dev",
+			"drago-clean"
+		],
+		"post-update-cmd": [
+			"drago-install --dev",
+			"drago-clean"
+		]
+	}
+}

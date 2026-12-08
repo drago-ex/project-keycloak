@@ -1,0 +1,16 @@
+# Everyone may sign in and out; signing in is where the ACL sends the guests (signInDestination() of Authorization).
+parameters:
+	# descriptions for the permissions page of drago-ex/project-permission
+	permissionLabels:
+		Sign:
+			in: Sign-in through Keycloak
+			out: Signing out
+
+
+security:
+	resources:
+		Sign:
+
+	rules:
+		allow:
+			- [guest, Sign]

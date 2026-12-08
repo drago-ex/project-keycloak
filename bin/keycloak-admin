@@ -1,0 +1,61 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+use App\Model\User\UserRepository;
+use App\Model\User\UserRoleRepository;
+use Drago\Permission\Role;
+
+$green = "\033[32m";
+$red = "\033[31m";
+$reset = "\033[0m";
+
+$arguments = array_slice($argv, 1);
+if (count($arguments) !== 1) {
+	echo <<<USAGE
+		Give the admin role to a user of Keycloak.
+
+		Usage: keycloak-admin <username>
+
+		The users come from Keycloak: the user must have signed in once, which creates the row in the table users.
+
+		USAGE;
+	exit(1);
+}
+
+[$username] = $arguments;
+
+$root = getcwd();
+
+$autoload = $root . '/vendor/autoload.php';
+if (!is_file($autoload)) {
+	fwrite(STDERR, "{$red}ERROR: Composer autoload not found. Run composer install.{$reset}\n");
+	exit(1);
+}
+require $autoload;
+
+$bootstrapFile = $root . '/app/Bootstrap.php';
+if (!is_file($bootstrapFile)) {
+	fwrite(STDERR, "{$red}ERROR: Project Bootstrap not found at app/Bootstrap.php.{$reset}\n");
+	exit(1);
+}
+require $bootstrapFile;
+
+$bootstrap = new \App\Bootstrap;
+$container = $bootstrap->bootWebApplication();
+
+$users = $container->getByType(UserRepository::class);
+\assert($users instanceof UserRepository);
+
+$roles = $container->getByType(UserRoleRepository::class);
+\assert($roles instanceof UserRoleRepository);
+
+$user = $users->findUserByUsername($username);
+if ($user === null) {
+	fwrite(STDERR, "{$red}ERROR: No user '$username'. Sign in through Keycloak first, then run this again.{$reset}\n");
+	exit(1);
+}
+
+$roles->addRole($user->id, Role::Admin);
+echo "{$green}OK User '$username' has the role '" . Role::Admin . "'.{$reset}\n";

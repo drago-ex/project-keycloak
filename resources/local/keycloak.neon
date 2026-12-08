@@ -1,0 +1,11 @@
+# Keycloak of this environment, outside git (see app/Presentation/Sign/7.conf.neon).
+keycloak:
+	authServerUrl: https://sso.example.com
+	realm: realm-name
+	clientId: client-id
+
+	# only for a confidential client (Client authentication on)
+	# clientSecret: secret
+
+	# version of the Keycloak server; from 18.0.0 the sign-out sends post_logout_redirect_uri
+	version: 26.0.0
