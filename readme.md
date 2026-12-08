@@ -68,8 +68,9 @@ In the client of Keycloak allow:
 ## Database
 
 The connection is `local/db.neon` of the project; [Docker Database](https://github.com/drago-ex/project-docker-db)
-adds the database and this file. The migration creates the table `users` and joins it to the table `user_roles` of
-Project Permission, whose migrations run first:
+adds the database and this file. The tables `users` and `user_roles` come from
+[Project Permission](https://github.com/drago-ex/project-permission), whose migrations run first; the migration of
+this package adds the id of Keycloak, the name and the time of the last sign-in to `users` (the email is in its base):
 
 ```bash
 php vendor/bin/migration db:migrate --packages
@@ -87,8 +88,9 @@ The other roles are set in the permission administration.
 
 ## Administration
 
-The installation replaces `app/Presentation/Backend/Admin/acl.neon` of Project Backend (once) with the one without
-the rule for guests: with the sign-in the administration is for the administrator and the roles given it.
+The installation replaces `app/Presentation/Backend/Admin/acl.neon` of Project Backend and
+`app/Presentation/Backend/Permission/acl.neon` of Project Permission (once) with the ones without the rule for guests:
+with the sign-in the administration and the roles and permissions are for the administrator and the roles given them.
 The menu (`Backend/Menu/acl.neon`) stays open; remove its rule for guests too when it should not be.
 
 The sign-out link of the administration belongs to the project, e.g. in `app/Presentation/Backend/@navbar-user.latte`:

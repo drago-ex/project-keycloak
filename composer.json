@@ -36,7 +36,8 @@
 				"replace-once": true,
 				"replace-priority": 100,
 				"replace": {
-					"resources/backend/acl.neon": "app/Presentation/Backend/Admin/acl.neon"
+					"resources/backend/acl.neon": "app/Presentation/Backend/Admin/acl.neon",
+					"resources/backend/permission-acl.neon": "app/Presentation/Backend/Permission/acl.neon"
 				}
 			},
 			"migration-priority": 10

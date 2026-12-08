@@ -1,0 +1,19 @@
+# The administration of roles and permissions for administrators only (permission allows them everything; other roles
+# get its privileges on the permissions page). Installed once over the open acl.neon of project-permission: with the
+# sign-in a guest is sent to the sign-in page.
+parameters:
+	# descriptions for the permissions page of drago-ex/project-permission
+	permissionLabels:
+		Backend:Permission:
+			add: Adding roles and giving them to users
+			edit: Editing roles and the roles of users
+			permissions: Viewing the permissions of roles
+			setPermissions: Changing the permissions of roles
+			activate: Activating and deactivating roles
+			delete: Deleting roles and removing the roles of users
+			export: Exporting roles and users to CSV
+
+
+security:
+	resources:
+		Backend:Permission:

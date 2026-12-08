@@ -5,18 +5,20 @@ Project through Keycloak (library drago-ex/keycloak) with the roles of the local
 drago-ex/project-permission, plus `bin/keycloak-admin`. The workspace rules are in `../AGENTS.md`; dependencies are in
 `composer.json`.
 
-It is the alternative of drago-ex/project-auth (`conflict` in `composer.json`): both have `Sign`, the table `users`
+It is the alternative of drago-ex/project-auth (`conflict` in `composer.json`): both have `Sign`, the columns of the table `users`
 and `App\Model\User\UserEntity`/`UserRepository`, so a project has one or the other. Roles come from `user_roles`
 (user's decision), never from claims or groups of Keycloak; Keycloak only identifies the user.
 
 ## Layout
-- `migrations/001_users.sql`: `users` (`keycloak_id` = `sub`, unique; `username`, `name`, `email`, `signed_in_at`)
-  and the foreign key of `user_roles.user_id` to `users`. A migration that ran must never change, not even its
+- `migrations/001_users.sql`: `ALTER TABLE users` of project-permission (priority 5, so it runs first; `id`,
+  `username VARCHAR(255)`, `email` NULL UNIQUE): adds `keycloak_id` = `sub` (unique), `name`, `signed_in_at`. `user_roles` with
+  its foreign key is in project-permission too, as `UserRoleEntity` and `UserRoleRepository`. A migration that ran must never change, not even its
   comments: drago-ex/migration refuses a changed checksum.
 - `resources/app/Model/User`: `KeycloakAuthenticator`, `UserRepository`, `UserEntity`.
 - `resources/app/Presentation/Sign`: `SignPresenter`, `SignRouter`, `7.conf.neon`, `acl.neon` (guest allowed).
 - `resources/backend/acl.neon`: the administrator-only `Backend:Admin`, installed by `replace` (`replace-once`,
-  priority 100) over the open `Admin/acl.neon` of project-backend, as project-auth does.
+  priority 100) over the open `Admin/acl.neon` of project-backend, and `resources/backend/permission-acl.neon` over
+  the open `Permission/acl.neon` of project-permission, as project-auth does.
 - `resources/local/keycloak.neon`: the template of the settings of the environment (outside git of the project).
 - `bin/keycloak-admin`, `tests/`.
 
