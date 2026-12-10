@@ -57,9 +57,9 @@ function createUsers(): UserRepository
 function createRoles(array $roles = []): UserRoleRepository
 {
 	return new readonly class (new Connection(['driver' => 'mysqli', 'lazy' => true]), $roles) extends UserRoleRepository {
-		/** @param array<int, list<string>> $roles */
 		public function __construct(
 			Connection $connection,
+			/** @var array<int, list<string>> */
 			private array $roles,
 		) {
 			parent::__construct($connection);
