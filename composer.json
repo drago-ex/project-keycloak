@@ -6,7 +6,7 @@
 	"require": {
 		"php": ">=8.3 <9",
 		"drago-ex/database": "^5.0",
-		"drago-ex/keycloak": "^3.0",
+		"drago-ex/keycloak": "^3.1",
 		"drago-ex/migration": "^1.0",
 		"drago-ex/permission": "^3.0",
 		"drago-ex/project-backend": "^1.0",

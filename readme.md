@@ -65,6 +65,30 @@ In the client of Keycloak allow:
 - Valid redirect URIs: `https://your-domain/sign/in` (also with the language, e.g. `https://your-domain/*`)
 - Valid post logout redirect URIs: the home page
 
+### Directory of users
+
+To find the users of the realm (employees) with their names, emails and attributes, also those who have not signed
+in yet, uncomment `admin` and `directory` in `local/keycloak.neon`. It needs a second, confidential client of Keycloak
+with only Service accounts roles on, whose service account has the role `view-users` of `realm-management`; it only
+reads. The fields map the attributes of your realm to the names the application uses, so every realm can call them
+its own way:
+
+```neon
+keycloak:
+	admin:
+		clientId: directory-client
+		clientSecret: secret
+
+	directory:
+		fields:
+			employeeNumber: attributes.employeeNumber
+			department: attributes.department
+		searchBy: [employeeNumber]
+```
+
+The extension then registers `Drago\Keycloak\Admin\UserDirectory` (`search()`, `find()`, `findBy()`, see
+[Drago Keycloak](https://github.com/drago-ex/keycloak)). The roles are still given in the permission administration.
+
 ## Database
 
 The connection is `local/db.neon` of the project; [Docker Database](https://github.com/drago-ex/project-docker-db)

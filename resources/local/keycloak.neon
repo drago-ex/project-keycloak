@@ -9,3 +9,20 @@ keycloak:
 
 	# version of the Keycloak server; from 18.0.0 the sign-out sends post_logout_redirect_uri
 	version: 26.0.0
+
+	# Optional, read only: the directory of users (Drago\Keycloak\Admin\UserDirectory), to find the users of the realm
+	# also before their first sign-in. A confidential client with only a service account, whose role is view-users of
+	# realm-management. Roles stay in the application (user_roles), nothing is written to Keycloak.
+	# admin:
+	# 	clientId: directory-client
+	# 	clientSecret: secret
+
+	# How your realm calls the data of a user: field of the application => key of the user or attributes.<name>.
+	# name (firstName + lastName) and email are there by default.
+	# directory:
+	# 	fields:
+	# 		employeeNumber: attributes.employeeNumber
+	# 		department: attributes.department
+	# 	searchBy: [employeeNumber]   # searched exactly besides the name, the email and the username
+	# 	limit: 20
+	# 	enabledOnly: true
