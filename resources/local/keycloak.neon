@@ -16,13 +16,16 @@ keycloak:
 	# admin:
 	# 	clientId: directory-client
 	# 	clientSecret: secret
+	# 	tokenRealm: master           # only when the client is in another realm than the users
 
 	# How your realm calls the data of a user: field of the application => key of the user or attributes.<name>.
-	# name (firstName + lastName) and email are there by default.
+	# name (firstName + lastName) and email are there by default. The names are those of the Admin API (Users → a user
+	# → Attributes), which may differ from the claims of the sign-in. Do not map personal identification numbers.
 	# directory:
 	# 	fields:
 	# 		employeeNumber: attributes.employeeNumber
 	# 		department: attributes.department
-	# 	searchBy: [employeeNumber]   # searched exactly besides the name, the email and the username
+	# 	searchBy: [employeeNumber]   # searched exactly besides the name, the email and the username;
+	# 	                             # leave it out with an LDAP federation without import (attributes cannot be searched)
 	# 	limit: 20
 	# 	enabledOnly: true

@@ -89,6 +89,36 @@ keycloak:
 The extension then registers `Drago\Keycloak\Admin\UserDirectory` (`search()`, `find()`, `findBy()`, see
 [Drago Keycloak](https://github.com/drago-ex/keycloak)). The roles are still given in the permission administration.
 
+When the client is in another realm than the users (e.g. `master`), add `tokenRealm: master` to `admin`; the token
+of that realm then reads the users of `realm`. A client of `master` usually has more rights than reading, so a client
+of the realm itself with only `view-users` is safer.
+
+#### Which attributes your realm has
+
+The names of the fields come from the Admin API, which may differ from the claims of the sign-in: a mapper of the
+client may send the attribute `jobTitle` as the claim `job`. Look at one user in the administration console of Keycloak
+(Users → a user → Attributes), or read them once through the directory:
+
+```php
+$user = $directory->findBy('username', 'some.user');
+array_keys($user?->representation['attributes'] ?? []);   // the names to use as attributes.<name>
+```
+
+Map only what the application needs. An attribute with a personal identification number or a private contact does
+not belong to the fields: what is mapped can be shown and searched in the application.
+
+#### LDAP federation
+
+When the realm reads the users from LDAP without import (the ids look like `f:<provider id>:<LDAP id>`), Keycloak asks
+LDAP for every search:
+- an attribute cannot be searched (the parameter `q`), so leave `searchBy` empty and find people by their name, email
+  or username; `findBy()` of an attribute finds nobody;
+- the email may be searched in another LDAP attribute than the one Keycloak returns, so the exact search by the email
+  finds nobody; from drago-ex/keycloak 3.1.1 `findBy('email', …)` and `search()` of a whole email fall back to the
+  full-text search of the part before `@`. When that part is not the beginning of the name or the username
+  (`jsm@…` of John Smith), the person is found only by the name;
+- listing all users is slow (every user comes from LDAP), so the directory reads only what is searched.
+
 ## Database
 
 The connection is `local/db.neon` of the project; [Docker Database](https://github.com/drago-ex/project-docker-db)

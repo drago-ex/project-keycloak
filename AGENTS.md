@@ -20,7 +20,8 @@ and `App\Model\User\UserEntity`/`UserRepository`, so a project has one or the ot
   priority 100) over the open `Admin/acl.neon` of project-backend, and `resources/backend/permission-acl.neon` over
   the open `Permission/acl.neon` of project-permission, as project-auth does.
 - `resources/local/keycloak.neon`: the template of the settings of the environment (outside git of the project). The commented `admin`/`directory`
-  sections turn on the read-only `UserDirectory` of drago-ex/keycloak (since 3.1); roles never come from it.
+  sections turn on the read-only `UserDirectory` of drago-ex/keycloak (3.1.1: the email search of an LDAP federation
+  without import); roles never come from it. The readme says how to find the attribute names and what LDAP cannot do.
 - `bin/keycloak-admin`, `tests/`.
 
 ## How it works
